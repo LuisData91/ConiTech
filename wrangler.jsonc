@@ -1,0 +1,8 @@
+{
+  // Publica la web estática de ConiTech en Cloudflare Workers (solo archivos, sin backend)
+  "name": "conitech",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./Web_ConiTech"
+  }
+}
