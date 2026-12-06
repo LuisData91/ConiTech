@@ -3,6 +3,9 @@
   "use strict";
 
   const WHATSAPP = "51941393854";
+  const CORREO = "luis.apaza@conitechperu.com";
+  // Clave pública de Web3Forms (web3forms.com) asociada a CORREO. Vacía = el formulario abre el correo del visitante.
+  const WEB3FORMS_KEY = "65ef8867-3ac8-4823-82da-e4b84dabba84";
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
@@ -84,29 +87,93 @@
   $(".lightbox__close").addEventListener("click", () => lightbox.close());
   lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
 
-  /* ---------- Formulario → WhatsApp ---------- */
+  /* ---------- Formulario → correo (Web3Forms) o WhatsApp ---------- */
   const form = $("#form-contacto");
   const error = $("#form-error");
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    const required = ["nombre", "mensaje"];
+  const status = $("#form-status");
+  const btnEnviar = $("#form-enviar");
+  const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  const leer = () => {
+    const d = Object.fromEntries(new FormData(form));
+    Object.keys(d).forEach((k) => { d[k] = String(d[k] || "").trim(); });
+    return d;
+  };
+  const validar = (data, campos) => {
     let valid = true;
-    required.forEach((name) => {
-      const field = form.elements[name];
-      const empty = !String(data[name] || "").trim();
-      field.setAttribute("aria-invalid", String(empty));
-      if (empty) valid = false;
+    campos.forEach((name) => {
+      const malo = !data[name] || (name === "correo" && !EMAIL_OK.test(data[name]));
+      form.elements[name].setAttribute("aria-invalid", String(malo));
+      if (malo) valid = false;
     });
     error.hidden = valid;
-    if (!valid) { form.querySelector('[aria-invalid="true"]').focus(); return; }
+    if (!valid) form.querySelector('[aria-invalid="true"]').focus();
+    return valid;
+  };
+  const aviso = (texto, ok) => {
+    status.textContent = texto;
+    status.className = `form__status ${ok ? "is-ok" : "is-error"}`;
+    status.hidden = false;
+  };
 
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.hidden = true;
+    const data = leer();
+    if (!validar(data, ["nombre", "correo", "mensaje"])) return;
+    if (form.elements.botcheck.checked) return; // bot
+
+    const asunto = `Nuevo contacto web: ${data.nombre}${data.empresa ? ` (${data.empresa})` : ""}`;
+    if (!WEB3FORMS_KEY) {
+      // Sin clave configurada: abre el programa de correo del visitante con el mensaje listo
+      const cuerpo = `Nombre: ${data.nombre}\nEmpresa: ${data.empresa || "-"}\nCorreo: ${data.correo}\n` +
+        `Celular: ${data.celular || "-"}\nMe interesa: ${data.interes}\n\n${data.mensaje}`;
+      window.location.href = `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+      return;
+    }
+
+    const label = $("span", btnEnviar);
+    btnEnviar.disabled = true;
+    label.textContent = "Enviando…";
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: asunto,
+          from_name: "Web ConiTech",
+          replyto: data.correo,
+          Nombre: data.nombre,
+          Empresa: data.empresa || "-",
+          Correo: data.correo,
+          Celular: data.celular || "-",
+          "Le interesa": data.interes,
+          Mensaje: data.mensaje,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) throw new Error(json.message || res.status);
+      form.reset();
+      aviso("¡Gracias! Recibimos tu mensaje y te responderemos a tu correo muy pronto.", true);
+    } catch (err) {
+      aviso("No pudimos enviar tu mensaje. Inténtalo otra vez o escríbenos por WhatsApp.", false);
+    } finally {
+      btnEnviar.disabled = false;
+      label.textContent = "Enviar mensaje";
+    }
+  });
+
+  $("#form-wa").addEventListener("click", () => {
+    status.hidden = true;
+    const data = leer();
+    if (!validar(data, ["nombre", "mensaje"])) return;
     const lines = [
       "Hola ConiTech 👋",
-      `Soy ${data.nombre.trim()}${data.empresa.trim() ? ` de ${data.empresa.trim()}` : ""}.`,
+      `Soy ${data.nombre}${data.empresa ? ` de ${data.empresa}` : ""}.`,
       `Me interesa: ${data.interes}.`,
       "",
-      data.mensaje.trim(),
+      data.mensaje,
     ];
     const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
     window.open(url, "_blank", "noopener");
