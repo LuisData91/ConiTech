@@ -1,0 +1,227 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>ConiTech · Brochure</title><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #0B1E3F; font-size: 10pt; line-height: 1.5; }
+h1, h2, h3, h4, .wm, .n, .pn { font-family: 'Space Grotesk', 'Segoe UI', sans-serif; }
+a { color: inherit; text-decoration: none; }
+.pg { width: 210mm; height: 297mm; position: relative; overflow: hidden; padding: 18mm 18mm 22mm; page-break-after: always; background: #fff; }
+.pg:last-child { page-break-after: auto; }
+.logo { display: inline-flex; align-items: center; gap: 2.2mm; }
+.logo .ico svg { width: 9mm; height: 9mm; display: block; }
+.wm { font-weight: 700; font-size: 17pt; letter-spacing: -.02em; line-height: 1; }
+.eyebrow { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1D4ED8; display: flex; align-items: center; gap: 3mm; }
+.eyebrow::before { content: ""; width: 8mm; height: 2px; background: #F97316; }
+.eyebrow.lt { color: #60A5FA; }
+h2 { font-size: 24pt; line-height: 1.12; letter-spacing: -.02em; margin: 3mm 0 3mm; font-weight: 700; }
+.intro { color: #475569; font-size: 10.5pt; max-width: 160mm; }
+.intro.sm { font-size: 9.5pt; }
+.i { width: 4.2mm; height: 4.2mm; flex: none; }
+/* pie */
+.pie { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E2E8F0; padding-top: 3.5mm; font-size: 8pt; color: #64748B; }
+.pie .logo .ico svg { width: 5.5mm; height: 5.5mm; } .pie .wm { font-size: 10.5pt; }
+.pie .num { font-family: 'Space Grotesk'; font-weight: 700; color: #F97316; font-size: 10pt; }
+/* portada */
+.cover { background: #0B1220; color: #fff; padding: 18mm 18mm 0; }
+.cover .glow { position: absolute; inset: 0; background:
+  radial-gradient(70% 45% at 85% 62%, rgba(29,78,216,.45), transparent 70%),
+  radial-gradient(50% 35% at 0% 0%, rgba(59,130,246,.18), transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/10mm 10mm,
+  linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/10mm 10mm; }
+.cover > * { position: relative; }
+.ctop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20mm; }
+.ctop .logo .ico svg { width: 11mm; height: 11mm; } .ctop .wm { font-size: 21pt; }
+.ctop .tag { font-size: 8.5pt; letter-spacing: .12em; text-transform: uppercase; color: #94A3B8; }
+h1 { font-size: 37pt; line-height: 1.06; letter-spacing: -.03em; margin: 5mm 0 6mm; font-weight: 700; }
+.or { color: #F97316; }
+.lead { color: #CBD5E1; font-size: 11pt; max-width: 128mm; line-height: 1.6; }
+.lead.sm { font-size: 10pt; }
+.shots { position: relative; height: 92mm; margin-top: 11mm; }
+.cap { border-radius: 2.2mm; overflow: hidden; background: #fff; box-shadow: 0 6mm 14mm rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.12); }
+.cap .bar { height: 4.2mm; background: #E2E8F0; display: flex; align-items: center; gap: 1.2mm; padding-left: 2.5mm; }
+.cap .bar i { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #F87171; }
+.cap .bar i:nth-child(2) { background: #FBBF24; } .cap .bar i:nth-child(3) { background: #34D399; }
+.cap img { display: block; width: 100%; }
+.shots .back { position: absolute; right: 0; top: 0; width: 112mm; opacity: .85; }
+.shots .front { position: absolute; left: 6mm; top: 22mm; width: 120mm; }
+.badge { position: absolute; right: 4mm; bottom: -2mm; background: #fff; color: #0B1E3F; border-radius: 3mm; padding: 3.5mm 5mm; display: flex; gap: 3.5mm; align-items: center; box-shadow: 0 4mm 10mm rgba(0,0,0,.3); }
+.badge .bk { width: 9mm; height: 9mm; border-radius: 2mm; background: #F97316; color: #fff; display: grid; place-items: center; }
+.badge .bk .i { width: 5mm; height: 5mm; }
+.badge b { display: block; font-size: 10.5pt; } .badge small { color: #475569; font-size: 8.5pt; }
+.chips { display: flex; gap: 7mm; margin-top: 14mm; font-size: 9.5pt; color: #E2E8F0; }
+.chips i { display: inline-block; width: 2mm; height: 2mm; background: #F97316; border-radius: .4mm; margin-right: 2mm; vertical-align: middle; }
+.cfoot { position: absolute; left: 0; right: 0; bottom: 0; padding: 6mm 18mm; display: flex; justify-content: space-between; font-size: 9pt; color: #94A3B8; border-top: 1px solid rgba(255,255,255,.08); background: rgba(11,18,32,.6); }
+/* enfoque */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 10mm; }
+.col { border-radius: 3.5mm; padding: 7mm 7mm 6mm; }
+.col h3 { font-size: 13.5pt; margin-bottom: 4mm; display: flex; align-items: center; gap: 2.5mm; }
+.col.gen { background: #F1F5F9; color: #475569; } .col.gen h3 { color: #64748B; }
+.col.cono { background: linear-gradient(140deg, #0B2A5B, #1E40AF); color: #fff; }
+.col.cono .logo .ico svg { width: 6mm; height: 6mm; } .col.cono .wm { font-size: 13.5pt; }
+.col ul { list-style: none; display: grid; gap: 3.2mm; font-size: 9.8pt; }
+.col li { display: flex; gap: 2.5mm; align-items: flex-start; }
+.col.gen .i { color: #94A3B8; margin-top: .4mm; } .col.cono .i { color: #F97316; margin-top: .4mm; }
+.pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 12mm; }
+.pilares > div { border-top: 2px solid #E2E8F0; padding-top: 5mm; }
+.n { font-size: 20pt; font-weight: 700; color: #F97316; line-height: 1; }
+.pilares h4 { font-size: 12pt; margin: 3mm 0 2mm; } .pilares p { color: #475569; font-size: 9.3pt; }
+.quote { margin-top: 14mm; display: flex; gap: 5mm; align-items: center; background: #F8FAFC; border-radius: 3mm; padding: 7mm 8mm; }
+.qbar { width: 1.2mm; align-self: stretch; background: #F97316; border-radius: 1mm; }
+.quote p { font-family: 'Space Grotesk'; font-size: 14pt; line-height: 1.35; color: #0B1E3F; } .quote b { color: #1D4ED8; }
+/* soluciones */
+.sols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.5mm; margin-top: 6mm; }
+.sol { border: 1px solid #E2E8F0; border-radius: 3mm; padding: 3.6mm 4.5mm 3.6mm 17mm; position: relative; }
+.sol .si { position: absolute; left: 4.5mm; top: 4mm; width: 9.5mm; height: 9.5mm; border-radius: 2.5mm; background: #EFF6FF; color: #1D4ED8; display: grid; place-items: center; }
+.sol .si .i { width: 5.2mm; height: 5.2mm; }
+.sol h4 { font-size: 11pt; margin-bottom: 1mm; } .sol p { font-size: 8.6pt; color: #475569; line-height: 1.45; }
+.tambien { margin-top: 4.5mm; display: flex; align-items: center; gap: 6mm; padding: 4.5mm 6mm; border-radius: 3mm; background: #F8FAFC; }
+.tt { font-size: 8.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #64748B; white-space: nowrap; }
+.ti { display: flex; gap: 6mm; flex-wrap: wrap; font-size: 9.5pt; font-weight: 600; color: #0B1E3F; }
+.ti span { display: inline-flex; align-items: center; gap: 1.8mm; } .ti .i { color: #F97316; }
+.cta { margin-top: 4.5mm; display: flex; gap: 8mm; align-items: center; justify-content: space-between; border-radius: 3.5mm; padding: 5.5mm 7mm; background: linear-gradient(130deg, #0B2A5B, #1E40AF); color: #fff; }
+.cta h4 { font-size: 14pt; margin-bottom: 1.5mm; } .cta p { font-size: 9.3pt; color: #CBD5E1; max-width: 100mm; }
+.btn { background: #F97316; color: #fff; font-weight: 700; font-size: 10pt; border-radius: 2.5mm; padding: 3.8mm 5mm; display: inline-flex; gap: 2mm; align-items: center; white-space: nowrap; }
+/* desarrollos */
+.dess { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 8mm; margin-top: 6mm; }
+.des .cap img { height: 46mm; object-fit: cover; object-position: left top; }
+.des .cap { box-shadow: 0 2mm 6mm rgba(15,23,42,.12); border: 1px solid #E2E8F0; }
+.des h4 { font-size: 12pt; margin: 3.5mm 0 .6mm; } .des .sub { color: #1D4ED8; font-size: 9pt; font-weight: 600; margin-bottom: 2.5mm; }
+.des ul { list-style: none; display: grid; gap: 1.1mm; font-size: 8.6pt; color: #334155; }
+.des li { display: flex; gap: 2mm; align-items: flex-start; } .des li .i { color: #F97316; width: 3.8mm; height: 3.8mm; margin-top: .4mm; }
+/* cómo trabajamos */
+.pasos { display: grid; gap: 0; margin-top: 9mm; position: relative; }
+.pasos::before { content: ""; position: absolute; left: 7mm; top: 8mm; bottom: 8mm; width: 2px; background: #E2E8F0; }
+.paso { display: flex; gap: 7mm; padding: 4mm 0; position: relative; }
+.pn { width: 14mm; height: 14mm; flex: none; border-radius: 3.5mm; background: #0B2A5B; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 12pt; }
+.paso:first-child .pn { background: #F97316; }
+.paso h4 { font-size: 13pt; margin: 1mm 0 1mm; } .paso p { color: #475569; font-size: 9.6pt; max-width: 135mm; }
+.clientes { margin-top: 11mm; border-top: 1px solid #E2E8F0; padding-top: 9mm; }
+.clientes h3 { font-size: 17pt; margin: 2.5mm 0 1.5mm; }
+.cls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin-top: 6mm; }
+.cl { height: 24mm; border: 1px solid #E2E8F0; border-radius: 3mm; display: grid; place-items: center; padding: 3mm; }
+.cl img { max-width: 100%; max-height: 17mm; }
+/* última */
+.last { padding: 0; }
+.last .top { padding: 18mm 18mm 0; height: 140mm; }
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 9mm; margin-top: 6mm; }
+.q h4 { font-size: 10.5pt; margin-bottom: 1mm; } .q p { font-size: 8.8pt; color: #475569; line-height: 1.45; }
+.contacto { position: absolute; left: 0; right: 0; bottom: 0; height: 157mm; background: #0B1220; color: #fff; padding: 16mm 18mm; }
+.glow2 { position: absolute; inset: 0; background: radial-gradient(60% 60% at 90% 30%, rgba(29,78,216,.5), transparent 70%),
+  linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0/10mm 10mm, linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0/10mm 10mm; }
+.contacto > * { position: relative; }
+.contacto h2 { font-size: 26pt; color: #fff; margin: 4mm 0 3mm; }
+.persona { margin-top: 8mm; display: flex; flex-direction: column; }
+.persona b { font-family: 'Space Grotesk'; font-size: 14pt; } .persona span { color: #94A3B8; font-size: 9.5pt; }
+.datos { display: grid; gap: 3.5mm; margin-top: 6mm; }
+.datos a { display: flex; gap: 3.5mm; align-items: center; font-size: 11pt; font-weight: 600; }
+.datos .i { width: 9mm; height: 9mm; padding: 2mm; border-radius: 2.2mm; background: rgba(255,255,255,.08); color: #F97316; }
+.datos small { display: block; font-size: 7.5pt; font-weight: 500; color: #94A3B8; letter-spacing: .08em; text-transform: uppercase; }
+.qrbox { position: absolute; right: 18mm; top: 40mm; width: 44mm; text-align: center; }
+.qr { background: #fff; border-radius: 3mm; padding: 4mm; }
+.qr svg { display: block; width: 100%; height: auto; }
+.qrbox small { display: block; margin-top: 3mm; color: #CBD5E1; font-size: 8.5pt; line-height: 1.4; }
+.cbrand { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,.1); padding-top: 4mm; font-size: 8.5pt; color: #94A3B8; }
+.cbrand .logo .ico svg { width: 6.5mm; height: 6.5mm; } .cbrand .wm { font-size: 12pt; }
+</style></head><body>
+<section class="pg cover">
+  <div class="glow"></div>
+  <div class="ctop"><div class="logo"><span class="ico"><svg viewBox="0 0 200 200"><defs><linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><g fill="url(#c1)"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="140" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="30" y="140" width="46" height="46" rx="12"/><rect x="85" y="140" width="46" height="46" rx="12"/><rect x="140" y="140" width="46" height="46" rx="12"/></g><rect x="150" y="85" width="46" height="46" rx="12" fill="#F97316" transform="rotate(14 173 108)"/><rect x="128" y="104" width="12" height="6" rx="3" fill="#F97316" opacity=".55"/><rect x="112" y="104" width="8" height="6" rx="3" fill="#F97316" opacity=".3"/></svg></span><span class="wm" style="color:#FFFFFF">Coni<span style="color:#60A5FA">Tech</span></span></div><span class="tag">Software &amp; Automation</span></div>
+  <div class="eyebrow lt">Desarrollo a medida · Automatización</div>
+  <h1>No vendemos un sistema.<br><span class="or">Construimos la solución</span><br>que tu negocio necesita.</h1>
+  <p class="lead">Primero conocemos cómo trabaja cada área de tu empresa, sus procesos y sus problemas reales.
+  Recién después diseñamos y desarrollamos la herramienta que encaja con tu forma de trabajar, no al revés.</p>
+  <div class="shots">
+    <div class="cap back"><div class="bar"><i></i><i></i><i></i></div><img src="img/reportes-bi.jpg" alt=""></div>
+    <div class="cap front"><div class="bar"><i></i><i></i><i></i></div><img src="img/viaticos.jpg" alt=""></div>
+    <div class="badge"><span class="bk"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Hecho a tu medida</b><small>Cada módulo se adapta a tu proceso</small></div></div>
+  </div>
+  <div class="chips">
+    <span><i></i>Análisis de procesos por área</span><span><i></i>Desarrollo por etapas</span><span><i></i>Capacitación y soporte</span>
+  </div>
+  <div class="cfoot"><span>www.conitechperu.com</span><span>WhatsApp +51 941 393 854</span><span>luis.apaza@conitechperu.com</span></div>
+</section>
+<section class="pg">
+  <div class="eyebrow">Nuestro enfoque</div><h2>Cada negocio es una realidad distinta</h2><p class="intro">Un software genérico te obliga a cambiar tu forma de trabajar. Nosotros hacemos lo contrario: estudiamos tus procesos y construimos una solución que los ordena, los acelera y los automatiza.</p>
+  <div class="vs">
+    <div class="col gen"><h3>Software genérico</h3><ul>
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></svg>Te adaptas al sistema, aunque no encaje con tu operación.</li>
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></svg>Pagas por funciones que nunca usarás.</li>
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></svg>Los procesos especiales siguen en Excel y papel.</li>
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></svg>Soporte lejano que no conoce tu negocio.</li></ul></div>
+    <div class="col cono"><h3>Solución <div class="logo"><span class="ico"><svg viewBox="0 0 200 200"><defs><linearGradient id="vs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><g fill="url(#vs)"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="140" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="30" y="140" width="46" height="46" rx="12"/><rect x="85" y="140" width="46" height="46" rx="12"/><rect x="140" y="140" width="46" height="46" rx="12"/></g><rect x="150" y="85" width="46" height="46" rx="12" fill="#F97316" transform="rotate(14 173 108)"/><rect x="128" y="104" width="12" height="6" rx="3" fill="#F97316" opacity=".55"/><rect x="112" y="104" width="8" height="6" rx="3" fill="#F97316" opacity=".3"/></svg></span><span class="wm" style="color:#FFFFFF">Coni<span style="color:#60A5FA">Tech</span></span></div></h3><ul>
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El sistema se adapta a tus procesos y a cada área.</li>
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Solo desarrollamos lo que realmente necesitas.</li>
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Automatizamos las tareas repetitivas de punta a punta.</li>
+      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Te acompañamos y el sistema crece con tu negocio.</li></ul></div>
+  </div>
+  <div class="pilares">
+    <div><span class="n">01</span><h4>Entendemos tu proceso</h4><p>Conversamos con cada área: finanzas, operaciones, ventas, secretaría. Identificamos dónde se pierde tiempo y dinero.</p></div>
+    <div><span class="n">02</span><h4>Diseñamos contigo</h4><p>Validas pantallas y flujos antes de programar. Así el resultado es lo que tu equipo usa de verdad.</p></div>
+    <div><span class="n">03</span><h4>Evoluciona contigo</h4><p>Entregamos por etapas y seguimos mejorando el sistema a medida que tu negocio cambia y crece.</p></div>
+  </div>
+  <div class="quote"><span class="qbar"></span><p>El resultado: <b>procesos ordenados</b>, <b>menos tareas manuales</b> y <b>información a tiempo</b> para decidir.</p></div>
+  <div class="pie"><span><div class="logo"><span class="ico"><svg viewBox="0 0 200 200"><defs><linearGradient id="pl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2A5B"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><g fill="url(#pl2)"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="140" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="30" y="140" width="46" height="46" rx="12"/><rect x="85" y="140" width="46" height="46" rx="12"/><rect x="140" y="140" width="46" height="46" rx="12"/></g><rect x="150" y="85" width="46" height="46" rx="12" fill="#F97316" transform="rotate(14 173 108)"/><rect x="128" y="104" width="12" height="6" rx="3" fill="#F97316" opacity=".55"/><rect x="112" y="104" width="8" height="6" rx="3" fill="#F97316" opacity=".3"/></svg></span><span class="wm" style="color:#0B1E3F">Coni<span style="color:#1D4ED8">Tech</span></span></div></span><span>www.conitechperu.com</span><span class="num">02</span></div>
+</section>
+<section class="pg">
+  <div class="eyebrow">Soluciones</div><h2>Lo que podemos construir para tu empresa</h2><p class="intro">Módulos que ya hemos desarrollado e implementado. Cada uno se personaliza según las reglas, documentos y flujos de tu negocio.</p>
+  <div class="sols"><div class="sol"><span class="si"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/><path d="M8 6V4h8v2"/></svg></span><h4>Viáticos y rendiciones</h4><p>Solicitud de anticipos, registro de comprobantes y aprobación por niveles. Se acabó perseguir sobres y hojas de Excel.</p></div><div class="sol"><span class="si"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><h4>Conciliación bancaria</h4><p>Importa el extracto y cruza automáticamente con tus cobros y pagos. Revisas solo las diferencias.</p></div><div class="sol"><span class="si"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span><h4>Registro de matrícula</h4><p>Matrícula en línea con control de vacantes, documentos, pagos y datos del apoderado.</p></div><div class="sol"><span class="si"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5"/></svg></span><h4>Mensajes masivos de WhatsApp</h4><p>Campañas personalizadas con el nombre, monto o fecha de cada contacto: cobranzas, avisos y promociones.</p></div><div class="sol"><span class="si"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h4>Inventario y facturación electrónica</h4><p>Stock por almacén, alertas de reposición y facturas y boletas electrónicas validadas por SUNAT.</p></div><div class="sol"><span class="si"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/></svg></span><h4>Bots y automatizaciones</h4><p>Robots que descargan reportes, registran datos y envían correos y avisos. Tareas que se hacen solas, 24/7.</p></div><div class="sol"><span class="si"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h4>Reportes en BI</h4><p>Tableros gerenciales con tus indicadores clave, actualizados automáticamente, para decidir con datos.</p></div><div class="sol"><span class="si"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><h4>Páginas web</h4><p>Sitios rápidos, adaptados a celulares y conectados a WhatsApp, catálogos, reservas o formularios.</p></div></div>
+  <div class="tambien">
+    <div class="tt">También desarrollamos</div>
+    <div class="ti"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Aplicaciones móviles</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5L14.5 4.5z"/><path d="M12 7l5 5"/></svg>Software a medida</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg>Integraciones con ERP, bancos y SUNAT</span></div>
+  </div>
+  <div class="cta">
+    <div><h4>¿Tu necesidad no está en la lista?</h4>
+    <p>Todo lo que tu negocio necesite se puede implementar. Cuéntanos el proceso que hoy te quita tiempo y te proponemos cómo resolverlo.</p></div>
+    <a class="btn" href="https://wa.me/51941393854?text=Hola%20ConiTech%2C%20vi%20su%20brochure%20y%20quiero%20contarles%20sobre%20un%20proceso%20de%20mi%20negocio."><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5"/></svg>Escríbenos al 941 393 854</a>
+  </div>
+  <div class="pie"><span><div class="logo"><span class="ico"><svg viewBox="0 0 200 200"><defs><linearGradient id="pl3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2A5B"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><g fill="url(#pl3)"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="140" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="30" y="140" width="46" height="46" rx="12"/><rect x="85" y="140" width="46" height="46" rx="12"/><rect x="140" y="140" width="46" height="46" rx="12"/></g><rect x="150" y="85" width="46" height="46" rx="12" fill="#F97316" transform="rotate(14 173 108)"/><rect x="128" y="104" width="12" height="6" rx="3" fill="#F97316" opacity=".55"/><rect x="112" y="104" width="8" height="6" rx="3" fill="#F97316" opacity=".3"/></svg></span><span class="wm" style="color:#0B1E3F">Coni<span style="color:#1D4ED8">Tech</span></span></div></span><span>www.conitechperu.com</span><span class="num">03</span></div>
+</section>
+<section class="pg">
+  <div class="eyebrow">Desarrollos realizados</div><h2>Así se ven nuestras soluciones</h2><p class="intro">Pantallas de los módulos que hemos desarrollado. Los datos mostrados son de ejemplo para proteger la información de nuestros clientes.</p>
+  <div class="dess"><div class="des"><div class="cap"><div class="bar"><i></i><i></i><i></i></div><img src="img/viaticos.jpg" alt=""></div><h4>Viáticos y rendiciones</h4><p class="sub">Controla cada anticipo desde que se entrega hasta que se rinde y aprueba.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Registro de facturas, boletas y declaraciones juradas</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprobación: colaborador, jefe y contabilidad</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cálculo automático de saldos a devolver o reembolsar</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Anticipos pendientes por colaborador</li></ul></div><div class="des"><div class="cap"><div class="bar"><i></i><i></i><i></i></div><img src="img/conciliacion.jpg" alt=""></div><h4>Conciliación bancaria</h4><p class="sub">De días de revisión manual a minutos.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Importación del extracto bancario en Excel</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cruce automático con cobros, pagos y planillas</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Detección de diferencias, comisiones e ITF</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Historial por cuenta y periodo</li></ul></div><div class="des"><div class="cap"><div class="bar"><i></i><i></i><i></i></div><img src="img/whatsapp.jpg" alt=""></div><h4>Mensajes masivos de WhatsApp</h4><p class="sub">Comunicación directa y personalizada con cientos de contactos.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Variables por contacto: nombre, monto, fecha</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Listas de contactos y envíos programados</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reporte de entregados, leídos y respuestas</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ideal para cobranza, avisos y promociones</li></ul></div><div class="des"><div class="cap"><div class="bar"><i></i><i></i><i></i></div><img src="img/reportes-bi.jpg" alt=""></div><h4>Reportes en BI</h4><p class="sub">La información de tu negocio, clara y en un solo tablero.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Indicadores clave para gerencia</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Filtros por periodo, sede y línea de negocio</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Actualización automática desde tus sistemas</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comparativos contra metas y periodos anteriores</li></ul></div></div>
+  <div class="pie"><span><div class="logo"><span class="ico"><svg viewBox="0 0 200 200"><defs><linearGradient id="pl4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2A5B"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><g fill="url(#pl4)"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="140" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="30" y="140" width="46" height="46" rx="12"/><rect x="85" y="140" width="46" height="46" rx="12"/><rect x="140" y="140" width="46" height="46" rx="12"/></g><rect x="150" y="85" width="46" height="46" rx="12" fill="#F97316" transform="rotate(14 173 108)"/><rect x="128" y="104" width="12" height="6" rx="3" fill="#F97316" opacity=".55"/><rect x="112" y="104" width="8" height="6" rx="3" fill="#F97316" opacity=".3"/></svg></span><span class="wm" style="color:#0B1E3F">Coni<span style="color:#1D4ED8">Tech</span></span></div></span><span>www.conitechperu.com</span><span class="num">04</span></div>
+</section>
+<section class="pg">
+  <div class="eyebrow">Desarrollos realizados</div><h2>Más soluciones en marcha</h2>
+  <div class="dess"><div class="des"><div class="cap"><div class="bar"><i></i><i></i><i></i></div><img src="img/matricula.jpg" alt=""></div><h4>Registro de matrícula</h4><p class="sub">Matrícula ordenada, sin colas ni fichas en papel.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Formulario por pasos: alumno, apoderado, grado y pago</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Control de vacantes por nivel y sección</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Checklist de documentos requeridos</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Seguimiento de pagos pendientes</li></ul></div><div class="des"><div class="cap"><div class="bar"><i></i><i></i><i></i></div><img src="img/inventario-facturacion.jpg" alt=""></div><h4>Inventario y facturación electrónica</h4><p class="sub">Vende, factura y controla tu stock en un solo lugar.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Facturas y boletas electrónicas con envío a SUNAT</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PDF, XML y CDR descargables o por WhatsApp</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Stock por almacén con alertas de mínimo</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Indicadores de ventas del día</li></ul></div><div class="des"><div class="cap"><div class="bar"><i></i><i></i><i></i></div><img src="img/bots.jpg" alt=""></div><h4>Bots y automatizaciones</h4><p class="sub">Tu equipo deja de copiar y pegar; el bot lo hace por ellos.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Descarga de reportes de portales web y bancos</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Registro automático en tu ERP o en Excel</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Envío de resúmenes por correo y WhatsApp</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Registro de cada ejecución y reintentos</li></ul></div><div class="des"><div class="cap"><div class="bar"><i></i><i></i><i></i></div><img src="img/paginas-web.jpg" alt=""></div><h4>Páginas web</h4><p class="sub">Tu negocio presente en internet y generando contactos.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Diseño adaptable a celular, tablet y PC</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Botón de WhatsApp y formularios de contacto</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Catálogo, reservas o pagos en línea</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Optimizada para aparecer en Google</li></ul></div></div>
+  <div class="pie"><span><div class="logo"><span class="ico"><svg viewBox="0 0 200 200"><defs><linearGradient id="pl5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2A5B"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><g fill="url(#pl5)"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="140" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="30" y="140" width="46" height="46" rx="12"/><rect x="85" y="140" width="46" height="46" rx="12"/><rect x="140" y="140" width="46" height="46" rx="12"/></g><rect x="150" y="85" width="46" height="46" rx="12" fill="#F97316" transform="rotate(14 173 108)"/><rect x="128" y="104" width="12" height="6" rx="3" fill="#F97316" opacity=".55"/><rect x="112" y="104" width="8" height="6" rx="3" fill="#F97316" opacity=".3"/></svg></span><span class="wm" style="color:#0B1E3F">Coni<span style="color:#1D4ED8">Tech</span></span></div></span><span>www.conitechperu.com</span><span class="num">05</span></div>
+</section>
+<section class="pg">
+  <div class="eyebrow">Cómo trabajamos</div><h2>Del problema a la solución, paso a paso</h2><p class="intro">Un método claro para que sepas en todo momento qué se está construyendo y por qué.</p>
+  <div class="pasos"><div class="paso"><span class="pn">01</span><div><h4>Diagnóstico</h4><p>Nos reunimos con las áreas involucradas y mapeamos el proceso actual, sus tiempos y sus puntos de dolor.</p></div></div><div class="paso"><span class="pn">02</span><div><h4>Propuesta y diseño</h4><p>Te presentamos la solución, el alcance por etapas y las pantallas para que las valides antes de programar.</p></div></div><div class="paso"><span class="pn">03</span><div><h4>Desarrollo por etapas</h4><p>Entregas parciales y funcionales. Pruebas con tu equipo y ajustes sobre la marcha.</p></div></div><div class="paso"><span class="pn">04</span><div><h4>Implementación y soporte</h4><p>Puesta en marcha, capacitación a los usuarios y acompañamiento para seguir mejorando.</p></div></div></div>
+  <div class="clientes">
+    <div class="eyebrow">Clientes</div>
+    <h3>Han confiado en nosotros</h3>
+    <p class="intro sm">Colegios, centros de capacitación y empresas que hoy trabajan con soluciones hechas a su medida.</p>
+    <div class="cls"><div class="cl"><img src="img/pamer.jpg" alt=""></div><div class="cl"><img src="img/colegio-alamo.jpg" alt=""></div><div class="cl"><img src="img/construaprende.jpg" alt=""></div><div class="cl"><img src="img/grupo-drassa.jpg" alt=""></div></div>
+  </div>
+  <div class="pie"><span><div class="logo"><span class="ico"><svg viewBox="0 0 200 200"><defs><linearGradient id="pl6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2A5B"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><g fill="url(#pl6)"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="140" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="30" y="140" width="46" height="46" rx="12"/><rect x="85" y="140" width="46" height="46" rx="12"/><rect x="140" y="140" width="46" height="46" rx="12"/></g><rect x="150" y="85" width="46" height="46" rx="12" fill="#F97316" transform="rotate(14 173 108)"/><rect x="128" y="104" width="12" height="6" rx="3" fill="#F97316" opacity=".55"/><rect x="112" y="104" width="8" height="6" rx="3" fill="#F97316" opacity=".3"/></svg></span><span class="wm" style="color:#0B1E3F">Coni<span style="color:#1D4ED8">Tech</span></span></div></span><span>www.conitechperu.com</span><span class="num">06</span></div>
+</section>
+<section class="pg last">
+  <div class="top">
+    <div class="eyebrow">Preguntas frecuentes</div><h2>Antes de empezar</h2>
+    <div class="faq"><div class="q"><h4>¿Cuánto tiempo toma desarrollar una solución?</h4><p>Depende del alcance. Después del diagnóstico te entregamos un plan por etapas con plazos claros, para que empieces a usar las primeras funciones lo antes posible.</p></div><div class="q"><h4>¿Puede integrarse con los sistemas que ya uso?</h4><p>Sí. Podemos conectarnos con tu ERP, hojas de Excel, bancos, SUNAT, WhatsApp y otras plataformas, o automatizar las tareas entre ellas.</p></div><div class="q"><h4>¿Qué pasa si mi proceso cambia más adelante?</h4><p>La solución está hecha a tu medida, así que puede evolucionar. Ajustamos y agregamos módulos a medida que tu negocio lo necesita.</p></div><div class="q"><h4>¿Capacitan a mi equipo?</h4><p>Sí. La implementación incluye capacitación a los usuarios de cada área y acompañamiento durante la puesta en marcha.</p></div><div class="q"><h4>¿Trabajan solo con empresas grandes?</h4><p>No. Trabajamos con pymes, colegios, centros de formación y emprendedores. Lo importante es el proceso que quieres mejorar.</p></div></div>
+  </div>
+  <div class="contacto">
+    <div class="glow2"></div>
+    <div class="cc">
+      <div class="eyebrow lt">Contacto</div>
+      <h2>Cuéntanos qué proceso<br>quieres mejorar</h2>
+      <p class="lead sm">La primera conversación es para entender tu negocio. <b>Sin compromiso.</b></p>
+      <div class="persona"><b>Luis Angel Apaza Quispe</b><span>Fundador · ConiTech</span></div>
+      <div class="datos">
+        <a href="https://wa.me/51941393854?text=Hola%20ConiTech%2C%20vi%20su%20brochure%20y%20quiero%20contarles%20sobre%20un%20proceso%20de%20mi%20negocio."><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5"/></svg><span><small>WhatsApp</small>+51 941 393 854</span></a>
+        <a href="mailto:luis.apaza@conitechperu.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><small>Correo</small>luis.apaza@conitechperu.com</span></a>
+        <a href="https://www.conitechperu.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><small>Web</small>www.conitechperu.com</span></a>
+      </div>
+    </div>
+    <div class="qrbox"><div class="qr" data-fg="#0B1E3F"></div><small>Escanea y escríbenos<br>por WhatsApp</small></div>
+    <div class="cbrand"><div class="logo"><span class="ico"><svg viewBox="0 0 200 200"><defs><linearGradient id="c7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><g fill="url(#c7)"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="140" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="30" y="140" width="46" height="46" rx="12"/><rect x="85" y="140" width="46" height="46" rx="12"/><rect x="140" y="140" width="46" height="46" rx="12"/></g><rect x="150" y="85" width="46" height="46" rx="12" fill="#F97316" transform="rotate(14 173 108)"/><rect x="128" y="104" width="12" height="6" rx="3" fill="#F97316" opacity=".55"/><rect x="112" y="104" width="8" height="6" rx="3" fill="#F97316" opacity=".3"/></svg></span><span class="wm" style="color:#FFFFFF">Coni<span style="color:#60A5FA">Tech</span></span></div><span>Software &amp; Automation · Soluciones a medida para tu negocio</span></div>
+  </div>
+</section><script>
+document.querySelectorAll('.qr').forEach(function (el) {
+  var q = qrcode(0, 'M'); q.addData('https://wa.me/51941393854?text=Hola%20ConiTech%2C%20vi%20su%20brochure%20y%20quiero%20contarles%20sobre%20un%20proceso%20de%20mi%20negocio.'); q.make();
+  el.innerHTML = q.createSvgTag({cellSize: 4, margin: 0, scalable: true});
+  el.querySelectorAll('path').forEach(function (p) { if (p.getAttribute('fill') !== '#ffffff' && p.getAttribute('fill') !== 'white') p.setAttribute('fill', el.getAttribute('data-fg')); });
+});
+</script></body></html>

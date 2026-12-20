@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ConiTech – Tarjeta de presentación</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  /* Tarjeta 90 x 50 mm + 3 mm de sangrado por lado = 96 x 56 mm */
+  @page { size: 96mm 56mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 96mm; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 96mm; height: 56mm; position: relative; overflow: hidden; page-break-after: always; }
+  .sheet:last-child { page-break-after: auto; }
+  /* zona segura: 3 mm sangrado + 4 mm margen interno */
+  .safe { position: absolute; left: 7mm; top: 7mm; right: 7mm; bottom: 7mm; }
+
+  /* ---------- ANVERSO (oscuro) ---------- */
+  .front { background: #0B1220; }
+  .front .deco { position: absolute; right: -16mm; bottom: -22mm; width: 44mm; opacity: .07; }
+  .front .deco2 { position: absolute; left: -7mm; top: -8mm; width: 22mm; opacity: .05; }
+  .front .safe { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .logo { display: flex; align-items: center; gap: 2.4mm; }
+  .logo svg { width: 11.5mm; height: 11.5mm; display: block; }
+  .brand { font: 700 23pt 'Space Grotesk', sans-serif; letter-spacing: -0.6pt; line-height: 1; color: #fff; }
+  .brand span { color: #60A5FA; }
+  .bar { width: .35mm; height: 7.5mm; background: #F97316; border-radius: .2mm; }
+  .sub { font: 600 7pt 'Inter', sans-serif; line-height: 1.18; color: #CBD5E1; text-align: left; letter-spacing: .2pt; }
+  .tagline { margin-top: 4.2mm; font: 400 6.6pt 'Inter', sans-serif; color: #CBD5E1; letter-spacing: .15pt; line-height: 1.45; }
+  .tagline b { color: #fff; font-weight: 600; }
+  .front .line { position: absolute; left: 0; right: 0; bottom: 0; height: 4.6mm; /* 3 mm sangrado + 1.6 mm visible */
+                 background: linear-gradient(90deg, #1D4ED8 0 82%, #F97316 82% 100%); }
+
+  /* ---------- REVERSO (claro) ---------- */
+  .back { background: #fff; }
+  .back .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 4.6mm;
+                background: linear-gradient(180deg, #0B2A5B, #1E40AF); }
+  .back .edge i { position: absolute; left: 0; right: 0; bottom: 9mm; height: 6mm; background: #F97316; }
+  .back .safe { left: 9.5mm; display: grid; grid-template-columns: 1fr 19mm; column-gap: 4mm; align-items: center; }
+  .name { font: 700 10.6pt 'Space Grotesk', sans-serif; color: #0B1E3F; line-height: 1.05; letter-spacing: -.1pt; }
+  .role { font: 600 6.3pt 'Inter', sans-serif; color: #1D4ED8; margin-top: .9mm; }
+  .role span { color: #475569; font-weight: 500; }
+  .rule { width: 7mm; height: .45mm; background: #F97316; border-radius: .2mm; margin: 2.1mm 0 2mm; }
+  .services { list-style: none; font: 400 6.1pt 'Inter', sans-serif; color: #334155; line-height: 1.5; }
+  .services li { display: flex; align-items: center; gap: 1.4mm; }
+  .services li::before { content: ""; width: 1.2mm; height: 1.2mm; border-radius: .3mm; background: #1E40AF; flex: none; }
+  .contact { margin-top: 2.2mm; display: flex; align-items: center; gap: 1.4mm;
+             font: 600 8pt 'Inter', sans-serif; color: #0B1E3F; letter-spacing: .2pt; }
+  .contact svg { width: 3.6mm; height: 3.6mm; color: #16A34A; flex: none; }
+  .qrcol { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .qr { width: 19mm; height: 19mm; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .qrcap { margin-top: 1.1mm; font: 500 5pt 'Inter', sans-serif; color: #475569; text-align: center; line-height: 1.25; }
+</style>
+</head>
+<body>
+
+<!-- ANVERSO -->
+<section class="sheet front">
+  <svg class="deco" viewBox="0 0 200 200"><g fill="#3B82F6"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="140" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="30" y="140" width="46" height="46" rx="12"/><rect x="85" y="140" width="46" height="46" rx="12"/><rect x="140" y="140" width="46" height="46" rx="12"/></g></svg>
+  <svg class="deco2" viewBox="0 0 200 200"><g fill="#3B82F6"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="85" y="85" width="46" height="46" rx="12"/></g></svg>
+  <div class="safe">
+    <div class="logo">
+      <svg viewBox="0 0 200 200"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><g fill="url(#gd)"><rect x="30" y="30" width="46" height="46" rx="12"/><rect x="85" y="30" width="46" height="46" rx="12"/><rect x="140" y="30" width="46" height="46" rx="12"/><rect x="30" y="85" width="46" height="46" rx="12"/><rect x="30" y="140" width="46" height="46" rx="12"/><rect x="85" y="140" width="46" height="46" rx="12"/><rect x="140" y="140" width="46" height="46" rx="12"/></g><rect x="150" y="85" width="46" height="46" rx="12" fill="#F97316" transform="rotate(14 173 108)"/><rect x="128" y="104" width="12" height="6" rx="3" fill="#F97316" opacity=".55"/><rect x="112" y="104" width="8" height="6" rx="3" fill="#F97316" opacity=".3"/></svg>
+      <div class="brand">Coni<span>Tech</span></div>
+      <div class="bar"></div>
+      <div class="sub">Software &amp;<br>Automation</div>
+    </div>
+    <p class="tagline">No vendemos un sistema.<br><b>Construimos la solución</b> que tu negocio necesita.</p>
+  </div>
+  <div class="line"></div>
+</section>
+
+<!-- REVERSO -->
+<section class="sheet back">
+  <div class="edge"><i></i></div>
+  <div class="safe">
+    <div>
+      <div class="name">Luis Angel Apaza Quispe</div>
+      <div class="role">Fundador <span>· Desarrollador Full-Stack</span></div>
+      <div class="rule"></div>
+      <ul class="services">
+        <li>Sistemas web a medida para tu negocio</li>
+        <li>Automatización, bots y WhatsApp masivo</li>
+        <li>Reportes y dashboards en Power BI</li>
+        <li>Integración con ERP, SUNAT y Excel</li>
+      </ul>
+      <div class="contact">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.45 15.06L2 22l5.07-1.55A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.01.92.94-2.93-.2-.31a8.2 8.2 0 1 1 6.75 3.65Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.2 3.71c1.57.68 2.18.73 2.97.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+        +51 941 393 854
+      </div>
+    </div>
+    <div class="qrcol">
+      <div class="qr" id="qr"></div>
+      <div class="qrcap">Escanea y<br>escríbenos</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // QR que abre WhatsApp con un mensaje listo
+  var url = "https://wa.me/51941393854?text=Hola%20ConiTech%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios.";
+  var q = qrcode(0, "M"); q.addData(url); q.make();
+  document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  var s = document.querySelector("#qr svg"); if (s) { s.querySelectorAll("path,rect").forEach(function (p) { if (p.getAttribute("fill") === "black" || p.getAttribute("fill") === "#000000") p.setAttribute("fill", "#0B1E3F"); }); }
+</script>
+</body>
+</html>
